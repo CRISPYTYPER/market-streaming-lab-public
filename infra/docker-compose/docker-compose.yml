@@ -1,0 +1,93 @@
+services:
+
+  # ===============================
+  # 1️⃣ ZOOKEEPER
+  # Kafka 클러스터의 메타데이터/상태 관리 담당
+  # ===============================
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1 # Confluent 공식 Zookeeper 이미지
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181 # Zookeeper가 외부 요청을 받는 포트
+      ZOOKEEPER_TICK_TIME: 2000 # 내부 heartbeat 간격(ms)
+    ports:
+      - "2181:2181" # 내 PC 2181 → 컨테이너 2181
+
+  # ===============================
+  # 2️⃣ KAFKA BROKER
+  # 실제 메시지를 저장하는 Kafka 서버
+  # ===============================
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1 # Kafka 브로커 이미지
+    depends_on:
+      - zookeeper # Zookeeper 먼저 실행되어야 Kafka 실행 가능
+    ports:
+      - "9092:9092" # 외부(내 PC)에서 Kafka 접속용
+      - "29092:29092" # Docker 내부 네트워크에서 Kafka 접속용
+    environment:
+      KAFKA_BROKER_ID: 1 # 브로커 ID (클러스터에서 고유값)
+
+      # Kafka가 연결할 Zookeeper 주소
+      # 같은 docker network 안이므로 zookeeper:2181 로 접근
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+
+      # 리스너 이름 정의
+      # PLAINTEXT → 내부 통신용
+      # PLAINTEXT_HOST → 외부 접속용
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+
+      # Kafka가 "나한테 이렇게 접속해라" 하고 광고하는 주소
+      # kafka:29092 → Docker 내부 서비스용
+      # localhost:9092 → 내 맥에서 접속할 때 사용
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+
+      # 오프셋 토픽의 복제 개수
+      # 지금은 브로커 1개라 1로 설정
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # ===============================
+  # 3️⃣ POSTGRES
+  # 영구 데이터 저장소
+  # ===============================
+  postgres:
+    image: postgres:16                     # PostgreSQL 16 공식 이미지
+    environment:
+      POSTGRES_USER: app                   # DB 사용자 이름
+      POSTGRES_PASSWORD: app               # 비밀번호
+      POSTGRES_DB: market                  # 기본 생성 DB 이름
+    ports:
+      - "5432:5432"                        # 내 PC 5432 → 컨테이너 5432
+
+  # ===============================
+  # 4️⃣ REDIS
+  # 빠른 캐시 / 중복 방지 / 세션 / 락
+  # ===============================
+  redis:
+    image: redis:7                         # Redis 공식 이미지
+    ports:
+      - "6379:6379"                        # 내 PC 6379 → 컨테이너 6379
+
+  # ===============================
+  # 5️⃣ PROMETHEUS
+  # 메트릭 수집기
+  # ===============================
+  prometheus:
+    image: prom/prometheus:v2.54.1         # Prometheus 이미지
+
+    # 내 로컬 prometheus.yml 설정파일을
+    # 컨테이너 안 설정 경로로 연결 (읽기 전용)
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+    ports:
+      - "9090:9090"                        # 내 PC 9090 → Prometheus UI
+
+  # ===============================
+  # 6️⃣ GRAFANA
+  # 메트릭 시각화 대시보드
+  # ===============================
+  grafana:
+    image: grafana/grafana:11.2.0          # Grafana 이미지
+    ports:
+      - "3000:3000"                        # 내 PC 3000 → Grafana UI
+    depends_on:
+      - prometheus                         # Prometheus 먼저 실행
