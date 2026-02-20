@@ -1,6 +1,20 @@
 server:
   port: 8082
 
+spring:
+  application:
+    name: ingestion-service
+  kafka:
+    bootstrap-servers: localhost:9092
+#    ⚠️ 중요:
+#    스프링 앱을 로컬에서 실행하면 → localhost:9092
+#    스프링 앱도 docker 컨테이너 안에서 실행하면 → kafka:29092
+    producer:
+      acks: all # producer가 메세지를 보내면 Kafka가 "잘 받았어"라고 응답하게 하는 설정
+      properties:
+        enable.idempotence: true # 네트워크 문제로 재전송이 발생하면 Kafka가 중복된 메세지를 자동으로 제거
+        max.in.flight.requests.per.connection: 5 # 한 커넥션에서 동시에 몇 개까지 미응답 요청을 허용할지
+
 management:
   endpoints:
     web:
