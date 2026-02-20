@@ -1,6 +1,12 @@
 server:
   port: 8083
 
+spring:
+  autoconfigure:
+    exclude: # Phase0에서는 서비스가 UP + 메트릭 노출만 하면 되니까 일단 JPA 서비스들이 DB 없이도 부팅되게 만들자
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
 management:
   endpoints:
     web:
