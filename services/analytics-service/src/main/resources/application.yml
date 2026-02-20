@@ -10,3 +10,16 @@ management:
     health:
       probes:
         enabled: true
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/market
+    username: app
+    password: app
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
