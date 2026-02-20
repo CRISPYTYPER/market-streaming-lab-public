@@ -7,3 +7,8 @@ scrape_configs: # "어디를 긁을지" 목록
   - job_name: "prometheus" # 이름표. Prometheus UI에서 메트릭을 그룹으로 묶을 때 쓰임.
     static_configs: # 수동으로 직접 타겟을 지정하겠다
       - targets: ["prometheus:9090"] # prometheus:9090 에 HTTP 요청을 보내서 메트릭을 가져와라
+
+  - job_name: "query-service" # 쿼리 서비스 모니터링 설정
+    metrics_path: "/actuator/prometheus" # 메트릭을 긁어올 엔드포인트 경로"
+    static_configs:
+      - targets: ["host.docker.internal:8081"] # host.docker.internal은 도커 컨테이너(프로메테우스)가 맥 호스트에서 돌아가는 스프링 앱에 접근할 때 쓰는 주소
