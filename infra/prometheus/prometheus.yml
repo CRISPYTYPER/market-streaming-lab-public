@@ -17,3 +17,8 @@ scrape_configs: # "어디를 긁을지" 목록
     metrics_path: "/actuator/prometheus" # 쿼리 서비스와 마찬가지로 메트릭 엔드포인트는 /actuator/prometheus로 통일. 스프링 부트의 기본 설정을 활용.
     static_configs:
       - targets: ["host.docker.internal:8082"] # ingestion 서비스도 마찬가지로 host.docker.internal로 접근
+
+  - job_name: "analytics-service" # analytics 서비스 모니터링 설정
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["host.docker.internal:8083"]
