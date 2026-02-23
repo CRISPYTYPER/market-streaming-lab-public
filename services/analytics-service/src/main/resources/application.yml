@@ -1,17 +1,22 @@
 server:
   port: 8083
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health, prometheus
-  endpoint:
-    health:
-      probes:
-        enabled: true
-
 spring:
+  application:
+    name: analytics-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: analytics-v1
+      auto-offset-reset: latest # 컨슈머가 처음 시작할 때, 또는 오프셋이 유효하지 않을 때 어디서부터 읽을지 설정
+
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true # 네트워크 문제로 재전송이 발생하면 Kafka가 중복된 메세지를 자동으로 제거
+        max.in.flight.requests.per.connection: 5
+
   datasource:
     url: jdbc:postgresql://localhost:5432/market
     username: app
@@ -23,3 +28,13 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true

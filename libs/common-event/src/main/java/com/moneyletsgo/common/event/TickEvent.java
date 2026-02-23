@@ -1,4 +1,4 @@
-package com.moneyletsgo.ingestion_service.model;
+package com.moneyletsgo.common.event;
 
 import java.time.Instant;
 

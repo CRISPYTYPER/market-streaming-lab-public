@@ -1,6 +1,6 @@
 package com.moneyletsgo.ingestion_service.publisher;
 
-import com.moneyletsgo.ingestion_service.model.TickEvent;
+import com.moneyletsgo.common.event.TickEvent;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.kafka.core.KafkaTemplate;

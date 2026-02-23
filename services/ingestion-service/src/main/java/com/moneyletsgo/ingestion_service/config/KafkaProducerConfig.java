@@ -1,6 +1,5 @@
 package com.moneyletsgo.ingestion_service.config;
 
-import com.moneyletsgo.ingestion_service.model.TickEvent;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.context.annotation.Bean;
