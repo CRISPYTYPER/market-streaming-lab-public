@@ -1,6 +1,28 @@
 server:
   port: 8084
 
+spring:
+  application:
+    name: alert-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: alert-v1
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  datasource:
+    url: jdbc:postgresql://localhost:5432/market
+    username: app
+    password: app
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create # TODO ddl-auto 관련해서 이후 update나 none으로 바꿔야함
+    properties:
+      hibernate:
+        format_sql: true
+
 management:
   endpoints:
     web:
@@ -11,15 +33,12 @@ management:
       probes:
         enabled: true
 
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/market
-    username: app
-    password: app
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: none
-    properties:
-      hibernate:
-        format_sql: true
+# 알림 조건(데모용: 쉽게 튀게)
+alert:
+  rules:
+    zscore-threshold: 2.5
+    spread-threshold: 0.5
+
+telegram:
+  bot-token: ${TELEGRAM_BOT_TOKEN:}
+  chat-id: ${TELEGRAM_CHAT_ID:}
