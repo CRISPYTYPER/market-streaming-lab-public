@@ -53,7 +53,10 @@ public class MetricEntity {
         this.spread = spread;
         this.zScore = zScore;
         this.last = last;
-        this.createdAt = Instant.now();
     }
 
+    @PrePersist
+    public void prePersist() {
+        this.createdAt = Instant.now();
+    }
 }
