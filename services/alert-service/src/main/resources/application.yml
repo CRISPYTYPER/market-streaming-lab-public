@@ -33,10 +33,25 @@ management:
       probes:
         enabled: true
 
+resilience4j:
+  retry:
+    instances:
+      telegram:
+        max-attempts: 3
+        wait-duration: 500ms
+  circuitbreaker:
+    instances:
+      telegram:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s # 실패율이 50% 이상이면 회로 차단, 10초 후에 다시 시도
+
+
+
 # 알림 조건(데모용: 쉽게 튀게)
 alert:
   rules:
-    zscore-threshold: 2.5
+    zscore-threshold: 0.5
     spread-threshold: 0.5
 
 telegram:

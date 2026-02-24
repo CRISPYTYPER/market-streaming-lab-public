@@ -2,7 +2,7 @@ rootProject.name = 'market-streaming-lab'
 
 include(":libs:common-event")
 
-include(":services:alert-service")
-include(":services:analytics-service")
 include(":services:ingestion-service")
+include(":services:analytics-service")
+include(":services:alert-service")
 include(":services:query-service")

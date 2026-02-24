@@ -22,3 +22,8 @@ scrape_configs: # "어디를 긁을지" 목록
     metrics_path: "/actuator/prometheus"
     static_configs:
       - targets: ["host.docker.internal:8083"]
+
+  - job_name: "alert-service" # alert 서비스 모니터링 설정
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["host.docker.internal:8084"]
