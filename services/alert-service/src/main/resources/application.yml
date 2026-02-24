@@ -51,7 +51,7 @@ resilience4j:
 # 알림 조건(데모용: 쉽게 튀게)
 alert:
   rules:
-    zscore-threshold: 0.5
+    zscore-threshold: 2.5
     spread-threshold: 0.5
 
 telegram:
