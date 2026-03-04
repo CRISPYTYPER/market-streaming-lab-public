@@ -14,7 +14,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/market
     username: app
-    password: app
+    password: ${PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -51,7 +51,7 @@ resilience4j:
 # 알림 조건(데모용: 쉽게 튀게)
 alert:
   rules:
-    zscore-threshold: 2.5
+    zscore-threshold: 1.9
     spread-threshold: 0.5
 
 telegram:
