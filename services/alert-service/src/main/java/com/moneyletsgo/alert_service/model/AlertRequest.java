@@ -68,11 +68,10 @@ public record AlertRequest (
         double zScore,
 
         /**
-         * 이상치 점수 (z-score).
+         * 마지막 가격.
          *
-         * 알림 트리거의 핵심 기준.
-         * 예:
-         * |zScore| > 3 → 이상치 경보 발생
+         * 알림 메시지에 포함될 수 있음.
+         * 시장 상황을 더 잘 전달하기 위해.
          */
         double last,
 
