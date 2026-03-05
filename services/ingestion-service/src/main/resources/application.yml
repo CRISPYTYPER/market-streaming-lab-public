@@ -27,3 +27,11 @@ management:
     health:
       probes:
         enabled: true
+
+market:
+  source: binance # fake / binance
+  symbol: btcusdt # binance ws는 lowercase 권장
+  ws:
+    # combined stream으로 한 소켓에서 2개를 동시에 받음
+    # bookTicker로 best bid/ask, aggTrade로 체결가(last) 확보하는 조합(실시간성이 좋음)
+    url: wss://stream.binance.com:9443/stream?streams=${market.symbol}@bookTicker/${market.symbol}@aggTrade

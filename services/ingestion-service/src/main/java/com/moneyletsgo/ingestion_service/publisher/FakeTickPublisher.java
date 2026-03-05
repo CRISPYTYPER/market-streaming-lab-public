@@ -3,6 +3,7 @@ package com.moneyletsgo.ingestion_service.publisher;
 import com.moneyletsgo.common.event.TickEvent;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -29,6 +30,7 @@ import java.util.UUID;
  * - 실제 거래소 API와 유사한 이벤트 구조를 유지하여, 나중에 실거래 API로 쉽게 교체 가능하도록 설계.
  * - 메트릭을 통해 발행된 이벤트 수를 모니터링하여, 시스템의 데이터 흐름을 가시화.
  */
+@ConditionalOnProperty(name = "market.source", havingValue = "fake") // application.yml에서 market.source가 fake로 설정된 경우에만 활성화
 @EnableScheduling
 @Component
 public class FakeTickPublisher {
