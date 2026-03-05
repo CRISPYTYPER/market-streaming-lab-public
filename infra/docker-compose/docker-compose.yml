@@ -91,3 +91,9 @@ services:
       - "3000:3000"                        # 내 PC 3000 → Grafana UI
     depends_on:
       - prometheus                         # Prometheus 먼저 실행
+
+    volumes:
+      - grafana-storage:/var/lib/grafana   # Grafana의 데이터 저장 폴더(/var/lib/grafana)를 Docker volume(grafana-storage)에 연결해서 컨테이너 삭제 후에도 데이터가 유지되도록 한다.
+
+volumes:
+  grafana-storage: # Docker에게 “이 볼륨을 만들어라” 라고 선언하는 부분
