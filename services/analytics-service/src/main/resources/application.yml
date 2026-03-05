@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: analytics-service
+  config:
+    import: optional:file:.env[.properties]
 
   kafka:
     bootstrap-servers: localhost:9092
@@ -25,8 +27,8 @@ spring:
 
   datasource:
     url: jdbc:postgresql://localhost:5432/market
-    username: app
-    password: app
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:

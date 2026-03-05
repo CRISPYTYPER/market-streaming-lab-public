@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: alert-service
+  config:
+    import: optional:file:.env[.properties]
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -13,8 +15,8 @@ spring:
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
   datasource:
     url: jdbc:postgresql://localhost:5432/market
-    username: app
-    password: ${PASSWORD:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -51,8 +53,8 @@ resilience4j:
 # 알림 조건(데모용: 쉽게 튀게)
 alert:
   rules:
-    zscore-threshold: 1.9
-    spread-threshold: 0.5
+    zscore-threshold: 10.0
+    spread-threshold: 2.0
 
 telegram:
   bot-token: ${TELEGRAM_BOT_TOKEN:}
