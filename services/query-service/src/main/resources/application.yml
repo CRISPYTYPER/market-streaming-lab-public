@@ -1,26 +1,47 @@
-# ================================
-# ? Spring Boot Server ??
-# ================================
 server:
-  port: 8081   # ??????? ??? ?? (???? 8080)
+  port: 8081
 
-# ================================
-# ? Spring Boot Actuator ??
-# ================================
+spring:
+  application:
+    name: query-service
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/market
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # TODO 조회용 서비스인 query-service니까 이후 none으로 바꿔야함
+    properties:
+      hibernate:
+        format_sql: true
+        hibernate.jdbc.time_zone: UTC
+    open-in-view: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # password: ${REDIS_PASSWORD:} # redis 비밀번호가 있다면 설정
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3000ms
+      cache-null-values: false
+
 management:
   endpoints:
     web:
       exposure:
-        include: health, prometheus
-        # ?? HTTP? ??? Actuator ????? ??
-        # health      ? ?? ?? ?? (/actuator/health)
-        # prometheus  ? Prometheus ??? ??? (/actuator/prometheus)
-
+        include: health, prometheus, caches
   endpoint:
     health:
       probes:
         enabled: true
-        # Kubernetes ???? Liveness / Readiness Probe ???
-        # ?? ?????? ?? ???:
-        # /actuator/health/liveness
-        # /actuator/health/readiness
+logging:
+  level:
+    org.hibernate.SQL: info
+    org.springframework.cache: info

@@ -24,6 +24,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        hibernate.jdbc.time_zone: UTC
 
 management:
   endpoints:
@@ -53,8 +54,8 @@ resilience4j:
 # 알림 조건(데모용: 쉽게 튀게)
 alert:
   rules:
-    zscore-threshold: 10.0
-    spread-threshold: 2.0
+    zscore-threshold: 3000.0
+    spread-threshold: 25.0
 
 telegram:
   bot-token: ${TELEGRAM_BOT_TOKEN:}
